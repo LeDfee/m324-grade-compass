@@ -152,6 +152,30 @@ make pmd         # Prüft den Java-Quellcode auf mögliche Fehler
 make spotbugs    # Kompiliert das Backend und prüft den Bytecode
 ```
 
+## Absprachen im Team für CI/CD
+
+Die Workflows in `.github/workflows/` rufen dieselben Make-Targets auf wie bei der lokalen Entwicklung.
+
+| Person | Workflow | Aufgabe | Befehle |
+| --- | --- | --- | --- |
+| A | `unittest.yml` | Backend testen | `make test` |
+| B | `lint.yml` | Backend und Frontend prüfen | `make checkstyle`, `make pmd`, `make spotbugs`, `make eslint` |
+| A | `image.yml` | Backend-Image bauen, in die Registry hochladen und auf dem Server bereitstellen | `make image`, `make push`, `make deploy` |
+| B | `pages.yml` | Frontend auf GitHub Pages veröffentlichen | noch offen |
+
+Die Targets für Tests und Linting sind vorhanden. Person A ergänzt `image`, `push` und `deploy` im Verlauf des Kapitels Deploy.
+
+Das Backend-Image liegt nach dem Upload unter `ghcr.io/ledfee/m324-grade-compass/backend` in der GitHub Container Registry.
+
+Person A teilt Person B den Image-Tag für Docker Compose mit. Person B richtet den Server ein und hinterlegt folgende Secrets in GitHub Actions.
+
+| Secret | Inhalt |
+| --- | --- |
+| `SSH_PRIVATE_KEY` | Privater SSH-Schlüssel für das Deployment |
+| `SSH_KNOWN_HOSTS` | Geprüfter Eintrag des Servers für `known_hosts` |
+| `SSH_HOST` | Hostname oder IP-Adresse des Servers |
+| `SSH_USER` | Benutzername auf dem Server |
+
 ## Build
 
 ```bash
