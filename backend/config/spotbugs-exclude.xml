@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter>
+    <!-- Spring übergibt Services und Konfiguration per Konstruktor. Die Meldung ist hier ein falscher Alarm. -->
+    <Match>
+        <Bug pattern="EI_EXPOSE_REP, EI_EXPOSE_REP2"/>
+    </Match>
+</FindBugsFilter>

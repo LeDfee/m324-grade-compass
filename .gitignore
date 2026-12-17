@@ -1,0 +1,33 @@
+# Zugangsdaten
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+id_rsa
+id_ed25519
+
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+target/
+dist/
+.angular/
+coverage/
+
+# Lokale Aufgabenlösungen
+/Testarten.md
+
+# Lokale Analyseberichte
+.sonar/
+.scannerwork/
+sonar-issues.json
+*.log
+
+# Entwicklungsumgebung und Betriebssystem
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
